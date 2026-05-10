@@ -1,0 +1,187 @@
+/* Background style */
+body {
+    background-color: #2b5797; /* Rich Denim Blue */
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Envelope container */
+.envelope-wrapper {
+    height: 250px;
+    padding-bottom: 60px;
+}
+
+#envelope {
+    position: relative;
+    height: 190px;
+    width: 280px;
+    margin: auto;
+    top: 50%;
+    background-color: #990000; /* Matching the deep red base */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    border-radius: 6px;
+    perspective: 1000px;
+}
+
+/* Envelope and letter */
+.front {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 3;
+}
+
+.flap {
+    border-top: 98px solid #b30000; /* Slightly lighter than the base for visibility */
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-bottom: 82px solid transparent;
+    transform-origin: top;
+    transition: transform 0.60s ease;
+    transform-style: preserve-3d;
+    transform: rotateX(0deg);
+}
+
+.pocket {
+    border-left: 140px solid #a60000; /* Closer to 990000 */
+    border-right: 140px solid #a60000; /* Exact match to the base */
+    border-bottom: 100px solid #b30000; /* Darkest base for 3D depth */
+    border-top: 90px solid transparent;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.text1{
+    height: fit-content;
+}
+
+/* Letter */
+.letter {
+    position: relative;
+    background-color: white;
+    width: 90%;
+    height: 93%;
+    top: 5%;
+    border-radius: 10px;
+    box-shadow: 0 2px 26px rgba(0, 0, 0, .12);
+    margin: auto;
+    transition: transform 0.25s ease;
+    z-index: 2;
+}
+
+/* Opening effect */
+.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.open .letter {
+    transform: translateY(-80px);
+    z-index: 2;
+}
+
+.closing .flap {
+    transform: rotateX(0deg);
+    z-index: 1;
+}
+
+.closing .letter {
+    transform: translateY(0);
+    z-index: 2;
+}
+
+/* Button styles */
+.reset button {
+    font-weight: 800;
+    background-color: transparent;
+    border: solid 2px white;
+    border-radius: 4px;
+    color: white;
+    display: inline-block;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin: 20px;
+    padding: 10px;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+.reset button:hover {
+    background-color: white;
+    color: #990000;
+}
+
+/* Title style */
+.valentine {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    font-size: 50px;
+    margin-top: 100px;
+}
+.title {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    font-size: 40px;
+    margin-top: 50px;
+}
+
+.line4{
+    margin-top: -10px;
+}
+
+/* Hearts floating out of the letter */
+.heart {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: url('heart.png') no-repeat center center;
+    background-size: contain;
+    animation: floatUp 1s ease-in-out, fadeOut 1s ease-in-out;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Animation for moving up */
+@keyframes floatUp {
+    0% {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+    100% {
+        transform: translate(-50%, -50%) translateY(-450px);
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Hearts appearing on the cursor */
+.cursor-heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('heart.png') no-repeat center center;
+    background-size: contain;
+    pointer-events: none;
+    opacity: 1;
+    animation: disappear 1s linear;
+}
+
+@keyframes disappear {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
